@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Ignite Graphics</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --navy: #12234d;
+        --navy-deep: #0a1530;
+        --navy-mid: #1e293b;
+        --accent: #38bdf8;
+        --accent-dim: rgba(56, 189, 248, 0.12);
+        --text: #ffffff;
+        --text-muted: #cbd5f5;
+        --text-dim: #64748b;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--navy-deep);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 18px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(10, 21, 48, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+      }
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+      .nav-cta {
+        padding: 8px 20px;
+        background: var(--accent);
+        color: #000 !important;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 0.85rem !important;
+        letter-spacing: 1px;
+      }
+      .nav-cta:hover {
+        opacity: 0.85;
+      }
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--text-muted);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      /* PAGE HEADER */
+      .page-header {
+        padding: 160px 60px 80px;
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          var(--navy-deep) 0%,
+          var(--navy) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+      .page-header::before {
+        content: "WORK";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 18rem;
+        color: rgba(56, 189, 248, 0.03);
+        letter-spacing: 20px;
+        white-space: nowrap;
+        pointer-events: none;
+        line-height: 1;
+      }
+      .page-header-label {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.2s;
+      }
+      .page-header h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        letter-spacing: 4px;
+        line-height: 1;
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.35s;
+      }
+      .page-header p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        max-width: 500px;
+        margin: 0 auto;
+        line-height: 1.8;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.5s;
+      }
+
+      /* FILTER BAR */
+      .filter-bar {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 60px 60px;
+        background: var(--navy);
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.65s;
+      }
+      .filter-btn {
+        padding: 10px 28px;
+        border-radius: 50px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        background: transparent;
+        color: var(--text-muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+      .filter-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #000;
+        font-weight: 500;
+      }
+
+      /* PORTFOLIO GRID */
+      .portfolio-section {
+        padding: 0 60px 100px;
+        background: var(--navy);
+      }
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .portfolio-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--navy-mid);
+        border: 1px solid rgba(56, 189, 248, 0.08);
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .portfolio-item.hidden {
+        display: none;
+      }
+      .portfolio-item:hover {
+        transform: translateY(-6px);
+        border-color: rgba(56, 189, 248, 0.3);
+      }
+      .portfolio-item img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .portfolio-item:hover img {
+        transform: scale(1.04);
+      }
+      .portfolio-item-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 21, 48, 0.9) 0%,
+          transparent 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: flex-end;
+        padding: 24px;
+      }
+      .portfolio-item:hover .portfolio-item-overlay {
+        opacity: 1;
+      }
+      .portfolio-item-tag {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 4px 12px;
+        border-radius: 50px;
+      }
+      .empty-state {
+        display: none;
+        text-align: center;
+        padding: 80px 20px;
+        color: var(--text-dim);
+        font-size: 1rem;
+        grid-column: 1 / -1;
+      }
+
+      /* LIGHTBOX */
+      #lightbox-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+      }
+      #lightbox-overlay.active {
+        display: flex;
+      }
+      #lightbox-img-wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      #lightbox-img {
+        max-width: 80vw;
+        max-height: 80vh;
+        border-radius: 10px;
+        object-fit: contain;
+        display: block;
+      }
+      .lb-nav {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .lb-nav:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      #lb-close {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #lb-counter {
+        color: #94a3b8;
+        font-size: 14px;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 24px 60px;
+        background: #020617;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        border-top: 1px solid rgba(56, 189, 248, 0.06);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        nav {
+          padding: 16px 24px;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 0;
+          background: rgba(10, 21, 48, 0.98);
+          border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+          padding: 12px 0;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links li {
+          width: 100%;
+        }
+        .nav-links a {
+          display: block;
+          padding: 14px 24px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .nav-cta {
+          margin: 12px 24px;
+          text-align: center;
+        }
+        .page-header {
+          padding: 120px 24px 60px;
+        }
+        .page-header::before {
+          font-size: 6rem;
+        }
+        .filter-bar {
+          padding: 0 24px 48px;
+        }
+        .portfolio-section {
+          padding: 0 24px 80px;
+        }
+        .portfolio-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+      @media (max-width: 480px) {
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="nav-logo">Ignite Graphics</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="index.html" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <p class="page-header-label">Selected Works</p>
+      <h1>My Portfolio</h1>
+      <p>Flyers and visuals designed for churches, businesses, and brands.</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="church">Church Flyers</button>
+      <button class="filter-btn" data-filter="business">
+        Business Adverts
+      </button>
+    </div>
+
+    <!-- PORTFOLIO GRID -->
+    <section class="portfolio-section">
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- ============================================
+             BUSINESS ADVERTS
+             TO ADD A NEW BUSINESS FLYER, PASTE A COPY
+             OF THE BLOCK BELOW BEFORE THE END COMMENT.
+             CHANGE ONLY: src="Images/YOURFILE.jpg"
+                      AND: alt="Description of your flyer"
+             ============================================ -->
+
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/clothing.jpg" alt="Clothing design flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/my flyer 2.jpg" alt="Event flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img
+            src="Images/Graphic designer advert.jpg"
+            alt="Graphic designer advertisement"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/birthday flyer 2.jpg" alt="Birthday flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="business">
+          <img src="ImageS/fly.jpg" alt="Promotional flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Cindy's Foods Flyer.jpg" alt="Cindy's Foods flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/flyer.jpg" alt="BeYOU Volunteer Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img
+            src="Images/Nikki's Braids Flyer.jpeg"
+            alt="Nikki's Braids Flyer"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/beatrice cake.jpg" alt="Beatrice's Cakes" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Tee.png" alt="Tee's Cakes and More" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Tee 2.png" alt="Tee's Cakes and More 2" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/i create.jpeg" alt="Advert Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/My Face 2.jpg" alt="C.E.O. Ignite Graphics" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Horizon Kutz Flyer.jpg" alt="Horizon Kutz" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img
+            src="Images/Swiftrun Delivery Flyer.jpg"
+            alt="SwiftRun Delivery"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img
+            src="Images/BrightMinds Lesson Center Flyer.jpg"
+            alt="BrightMinds Lesson Center"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Glamz.jpg" alt="Glamz Couture" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Realty Flyer.jpg" alt="Realty Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Mama's Kitchen Flyer.jpg" alt="Food Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Verdant Spa Flyer.jpg" alt="Spa Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="business">
+          <img src="Images/Verdant Spa Flyer 1.jpg" alt="Spa Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Business Advert</span>
+          </div>
+        </div>
+
+        <!-- END BUSINESS ADVERTS -->
+
+        <!-- ============================================
+             CHURCH FLYERS
+             TO ADD A NEW CHURCH FLYER, PASTE A COPY
+             OF THE BLOCK BELOW BEFORE THE END COMMENT.
+             CHANGE ONLY: src="Images/YOURFILE.jpg"
+                      AND: alt="Description of your flyer"
+             ============================================ -->
+
+        <div class="portfolio-item" data-category="church">
+          <img
+            src="Images/Winepress Flyer 4.png"
+            alt="Winepress church event flyer"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img
+            src="Images/priesthood flyer 2.jpg"
+            alt="Priesthood ministry flyer"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/PRIESTLY FLYER.jpg" alt="Contact Service Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="ImageS/Holy Spirit Flyer.jpg" alt="Holy Spirit Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img
+            src="Images/stretch flyer.jpg"
+            alt="6 Hours Prayer Stretch Flyer"
+          />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/praise flyer.jpg.jpeg" alt="Concert Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/priest.jpg" alt="Priesthood Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/b s flyer.jpg" alt="Bible Study Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/Thanksgiving.jpeg" alt="Bible Study Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="church">
+          <img src="Images/3 P'S.jpeg" alt="Bible Study Flyer" />
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-item-tag">Church Flyer</span>
+          </div>
+        </div>
+
+        <!-- END CHURCH FLYERS -->
+
+        <div class="empty-state" id="emptyState">
+          No items in this category yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div
+      id="lightbox-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image gallery"
+    >
+      <button id="lb-close" aria-label="Close">&#x2715;</button>
+      <div id="lightbox-img-wrap">
+        <button class="lb-nav" id="lb-prev" aria-label="Previous">
+          &#8249;
+        </button>
+        <img id="lightbox-img" src="" alt="Portfolio image" />
+        <button class="lb-nav" id="lb-next" aria-label="Next">&#8250;</button>
+      </div>
+      <p id="lb-counter"></p>
+    </div>
+
+    <footer>
+      &copy; 2026 Ignite Graphics &middot; Emmanuel Samuel. All rights reserved.
+    </footer>
+
+    <script>
+      // ── Filter ─────────────────────────────────────────────
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll(".portfolio-item");
+      const emptyState = document.getElementById("emptyState");
+
+      function applyFilter(filter) {
+        var visible = 0;
+        items.forEach(function (item) {
+          if (filter === "all" || item.dataset.category === filter) {
+            item.classList.remove("hidden");
+            visible++;
+          } else {
+            item.classList.add("hidden");
+          }
+        });
+        emptyState.style.display = visible === 0 ? "block" : "none";
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          applyFilter(btn.dataset.filter);
+        });
+      });
+
+      // ── Lightbox ───────────────────────────────────────────
+      var overlay = document.getElementById("lightbox-overlay");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCounter = document.getElementById("lb-counter");
+      var lbClose = document.getElementById("lb-close");
+      var lbPrev = document.getElementById("lb-prev");
+      var lbNext = document.getElementById("lb-next");
+      var currentImages = [];
+      var current = 0;
+
+      function getVisibleImages() {
+        return Array.from(
+          document.querySelectorAll(".portfolio-item:not(.hidden) img"),
+        );
+      }
+
+      function openLightbox(img) {
+        currentImages = getVisibleImages();
+        current = currentImages.indexOf(img);
+        showImage();
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function showImage() {
+        lbImg.src = currentImages[current].src;
+        lbImg.alt = currentImages[current].alt || "Portfolio image";
+        lbCounter.textContent = current + 1 + " / " + currentImages.length;
+      }
+
+      function prevImage() {
+        current = (current - 1 + currentImages.length) % currentImages.length;
+        showImage();
+      }
+
+      function nextImage() {
+        current = (current + 1) % currentImages.length;
+        showImage();
+      }
+
+      items.forEach(function (item) {
+        item.addEventListener("click", function () {
+          openLightbox(item.querySelector("img"));
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", prevImage);
+      lbNext.addEventListener("click", nextImage);
+
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!overlay.classList.contains("active")) return;
+        if (e.key === "ArrowRight") nextImage();
+        if (e.key === "ArrowLeft") prevImage();
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // ── Mobile nav ─────────────────────────────────────────
+      var navToggle = document.getElementById("navToggle");
+      var navLinks = document.getElementById("navLinks");
+
+      navToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>

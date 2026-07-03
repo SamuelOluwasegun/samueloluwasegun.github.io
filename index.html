@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ignite Graphics — Creative Flyer Design</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --navy: #12234d;
+        --navy-deep: #0a1530;
+        --navy-mid: #1e293b;
+        --accent: #38bdf8;
+        --accent-dim: rgba(56, 189, 248, 0.12);
+        --text: #ffffff;
+        --text-muted: #cbd5f5;
+        --text-dim: #64748b;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--navy-deep);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 18px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(8, 32, 87, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .nav-logo-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        color: var(--accent);
+      }
+      .nav-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 20%;
+        border: 2px solid rgba(56, 189, 248, 0.4);
+        flex-shrink: 0;
+        transition: border-color 0.2s;
+      }
+      .nav-logo:hover .nav-avatar {
+        border-color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+      .nav-cta {
+        padding: 8px 20px;
+        background: var(--accent);
+        color: #000 !important;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 0.85rem !important;
+        letter-spacing: 1px;
+        transition: opacity 0.2s;
+      }
+      .nav-cta:hover {
+        opacity: 0.85;
+      }
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--text-muted);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 140px 60px 100px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          160deg,
+          var(--navy-deep) 0%,
+          var(--navy) 60%,
+          #1a3560 100%
+        );
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.07) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.05) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+
+      .hero-label {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 24px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.2s;
+      }
+
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(4rem, 10vw, 8rem);
+        letter-spacing: 4px;
+        line-height: 0.95;
+        margin-bottom: 28px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.35s;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+        display: block;
+      }
+
+      .hero-sub {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.8;
+        max-width: 520px;
+        margin: 0 auto 48px;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.5s;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards 0.65s;
+      }
+
+      .btn-primary {
+        padding: 14px 36px;
+        background: var(--accent);
+        color: #000;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .btn-primary:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        padding: 14px 36px;
+        background: transparent;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        color: var(--accent);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .btn-outline:hover {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* ── SCROLL INDICATOR ── */
+      .scroll-hint {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-dim);
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 1.2s;
+      }
+      .scroll-hint::after {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--text-dim), transparent);
+        animation: scrollLine 1.5s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.2);
+        }
+      }
+
+      /* ── ABOUT SECTION ── */
+      .about-section {
+        padding: 120px 60px;
+        background: linear-gradient(
+          180deg,
+          var(--navy) 0%,
+          var(--navy-deep) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+      .about-section::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 16rem;
+        line-height: 1;
+        color: rgba(56, 189, 248, 0.04);
+        pointer-events: none;
+      }
+
+      .about-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .about-text .section-label {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .about-text h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        letter-spacing: 2px;
+        line-height: 1.05;
+        margin-bottom: 28px;
+      }
+      .about-text p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.9;
+        margin-bottom: 20px;
+      }
+      .about-text p em {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      .about-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding-left: 40px;
+        border-left: 1px solid rgba(56, 189, 248, 0.15);
+      }
+      .stat-item {
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 3.5rem;
+        letter-spacing: 3px;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .stat-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-top: 8px;
+      }
+
+      /* ── SERVICES STRIP ── */
+      .services-section {
+        padding: 100px 60px;
+        background: var(--navy-deep);
+      }
+      .services-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .services-inner h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .service-card {
+        background: rgba(30, 41, 59, 0.5);
+        border: 1px solid rgba(56, 189, 248, 0.1);
+        border-radius: 12px;
+        padding: 36px 28px;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .service-card:hover {
+        border-color: rgba(56, 189, 248, 0.35);
+        transform: translateY(-4px);
+      }
+      .service-icon {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .service-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+      .service-desc {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+        line-height: 1.7;
+      }
+
+      /* ── CTA BAND ── */
+      .cta-band {
+        padding: 100px 60px;
+        background: linear-gradient(135deg, var(--navy) 0%, #1a3560 100%);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::after {
+        content: "IGNITE";
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 12rem;
+        letter-spacing: 20px;
+        color: rgba(56, 189, 248, 0.03);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .cta-band h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        letter-spacing: 3px;
+        line-height: 1.05;
+        margin-bottom: 20px;
+      }
+      .cta-band p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        max-width: 500px;
+        margin: 0 auto 40px;
+        line-height: 1.8;
+      }
+
+      /* ── CONTACT ── */
+      .contact-section {
+        padding: 100px 60px;
+        background: var(--navy-deep);
+        text-align: center;
+      }
+      .contact-section h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+      .contact-section > p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 48px;
+        line-height: 1.7;
+      }
+
+      form {
+        max-width: 480px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      input,
+      textarea {
+        padding: 14px 16px;
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(56, 189, 248, 0.15);
+        border-radius: 8px;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--text-dim);
+      }
+      input:focus,
+      textarea:focus {
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 130px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 28px 60px;
+        background: #020617;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        border-top: 1px solid rgba(56, 189, 248, 0.06);
+      }
+
+      /* ── REVEAL ANIMATION ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── KEYFRAMES ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 16px 24px;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 0;
+          background: rgba(10, 21, 48, 0.98);
+          border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+          padding: 12px 0;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links li {
+          width: 100%;
+        }
+        .nav-links a {
+          display: block;
+          padding: 14px 24px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .nav-cta {
+          margin: 12px 24px;
+          text-align: center;
+        }
+
+        .hero {
+          padding: 120px 24px 100px;
+        }
+        .about-section {
+          padding: 80px 24px;
+        }
+        .about-inner {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .about-stats {
+          padding-left: 0;
+          border-left: none;
+          border-top: 1px solid rgba(56, 189, 248, 0.15);
+          padding-top: 32px;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 24px;
+        }
+        .services-section {
+          padding: 80px 24px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-band {
+          padding: 80px 24px;
+        }
+        .contact-section {
+          padding: 80px 24px;
+        }
+        footer {
+          padding: 24px;
+        }
+        .scroll-hint {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      /* ── LIGHTBOX ── */
+      #lightbox-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+      }
+      #lightbox-overlay.active {
+        display: flex;
+      }
+      #lightbox-img-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #lightbox-img {
+        max-width: 80vw;
+        max-height: 80vh;
+        border-radius: 12px;
+        object-fit: contain;
+        display: block;
+        border: 2px solid rgba(56, 189, 248, 0.25);
+      }
+      #lb-close {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      #lb-close:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .nav-avatar {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="about.html" class="nav-logo">
+        <img src="Images/me.png" alt="Samuel Oluwasegun" class="nav-avatar" />
+        <span class="nav-logo-text">Emmanuel Samuel</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-label">Graphic Design · Osun, Nigeria</p>
+        <h1>Ignite<span>Graphics</span></h1>
+        <p class="hero-sub">
+          Flyers that stop the scroll. Designs that make people look twice.
+          Built for churches, businesses, and anyone with something worth
+          announcing.
+        </p>
+        <div class="hero-actions">
+          <a href="portfolio.html" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-outline">Get a Flyer</a>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+      <div class="about-inner">
+        <div class="about-text reveal">
+          <p class="section-label">Who's behind this</p>
+          <h2>Design with<br />purpose.</h2>
+          <p>
+            Ignite Graphics is run by <em>Emmanuel Samuel</em> — a self-taught
+            graphic designer based in Osun with 1–2 years of hands-on experience
+            turning briefs into visuals that actually work.
+          </p>
+          <p>
+            The tools are CorelDRAW and Adobe Photoshop. The focus is flyers:
+            <em
+              >social media design, marketing and advertising, church flyers</em
+            >, anything that needs to communicate fast and look sharp doing it.
+          </p>
+          <p>
+            This isn't a template service. Every design starts from scratch,
+            built around what you're trying to say and who you're trying to
+            reach.
+          </p>
+          <br />
+          <a
+            href="about.html"
+            class="btn-outline"
+            style="display: inline-block"
+          >
+            More About Me
+          </a>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-item">
+            <div class="stat-num">1–2</div>
+            <div class="stat-label">Years of Experience</div>
+            <div class="stat-desc">
+              Building design skills through real projects, not just tutorials.
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Core Tools</div>
+            <div class="stat-desc">
+              CorelDRAW for precision. Photoshop for depth.
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">9+</div>
+            <div class="stat-label">Portfolio Pieces</div>
+            <div class="stat-desc">
+              Church flyers, business adverts — and growing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+      <div class="services-inner">
+        <p class="section-label reveal">What I do</p>
+        <h2 class="reveal">Services</h2>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <span class="service-icon">✝️</span>
+            <div class="service-name">Church Flyers</div>
+            <div class="service-desc">
+              Revival programmes, crusades, Sunday services, anniversary events.
+            </div>
+          </div>
+          <div class="service-card reveal">
+            <span class="service-icon">📢</span>
+            <div class="service-name">Social Media Adverts</div>
+            <div class="service-desc">
+              Product launches, promotions, brand announcements.
+            </div>
+          </div>
+          <div class="service-card reveal">
+            <span class="service-icon">🎂</span>
+            <div class="service-name">Event & Birthday Flyers</div>
+            <div class="service-desc">
+              Celebrations, parties, special occasions.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="cta-band">
+      <div class="reveal">
+        <h2>Need a flyer<br />that gets noticed?</h2>
+        <p>
+          Tell me what you're promoting and I'll design something that makes
+          people stop and pay attention.
+        </p>
+        <a href="#contact" class="btn-primary">Start a Project</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+      <p class="section-label reveal">Let's talk</p>
+      <h2 class="reveal">Contact Me</h2>
+      <p class="reveal">
+        Drop your details and tell me what flyer you need designed, and I'll get
+        back to you.
+      </p>
+      <form onsubmit="handleSubmit(event)" class="reveal">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea
+          placeholder="What do you need designed?"
+          rows="5"
+          required
+        ></textarea>
+        <button class="btn-primary" type="submit" style="border: none">
+          Send Message
+        </button>
+      </form>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div
+      id="lightbox-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Profile photo"
+    >
+      <button id="lb-close" aria-label="Close">&#x2715;</button>
+      <div id="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Samuel Oluwasegun" />
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 Ignite Graphics &middot; Emmanuel Samuel. All rights reserved.
+    </footer>
+
+    <script>
+      // ── Smooth scroll ──────────────────────────────────────
+      function scrollToSection(id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // ── Contact form → WhatsApp ────────────────────────────
+      function handleSubmit(event) {
+        event.preventDefault();
+        var form = event.target;
+        var name = form.querySelector("input[type='text']").value.trim();
+        var email = form.querySelector("input[type='email']").value.trim();
+        var message = form.querySelector("textarea").value.trim();
+
+        var text =
+          "Hi Samuel, I found you on Ignite Graphics.\n\n" +
+          "Name: " +
+          name +
+          "\n" +
+          "Email: " +
+          email +
+          "\n\n" +
+          "Message:\n" +
+          message;
+
+        var encoded = encodeURIComponent(text);
+        var url = "https://wa.me/2347039971357?text=" + encoded;
+
+        window.open(url, "_blank");
+        form.reset();
+      }
+
+      // ── Scroll reveal ──────────────────────────────────────
+      var reveals = document.querySelectorAll(".reveal");
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // ── Mobile nav ─────────────────────────────────────────
+      var navToggle = document.getElementById("navToggle");
+      var navLinks = document.getElementById("navLinks");
+
+      navToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+        });
+      });
+
+      // ── Avatar lightbox ────────────────────────────────────
+      var lbOverlay = document.getElementById("lightbox-overlay");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbClose = document.getElementById("lb-close");
+      var navAvatar = document.querySelector(".nav-avatar");
+
+      navAvatar.addEventListener("click", function (e) {
+        e.preventDefault();
+        lbImg.src = navAvatar.src;
+        lbOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      lbClose.addEventListener("click", function () {
+        lbOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      });
+
+      lbOverlay.addEventListener("click", function (e) {
+        if (e.target === lbOverlay) {
+          lbOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lbOverlay.classList.contains("active")) {
+          lbOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      });
+    </script>
+  </body>
+</html>
